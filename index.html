@@ -1,177 +1,123 @@
 <!DOCTYPE html>
-<html lang="de-CH">
+<html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>helferboerse.ch – Freiwillige &amp; Helfende für Vereine und Anlässe</title>
+  <title>Freiwilligen- &amp; Helfer-Börse | helferboerse.ch</title>
   <meta name="description" content="Die kostenlose Freiwilligen- und Helfer-Börse für die Schweiz: Vereine und Organisationen finden junge Helfende für Feste, Auf-/Abbau, Trainerassistenz und mehr – Jugendliche sammeln Erfahrung und eine Helferbestätigung fürs Dossier. Ohne Login.">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="theme-color" content="#0b1220">
 </head>
 <body>
 
-  <!-- ================= Header ================= -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <!-- Platzhalter-Logo: eigenes Logo in assets/logo.svg ersetzen -->
-        <img src="assets/logo.svg" alt="Logo helferboerse.ch">
-        <span class="brand-name">helferboerse<span class="tld">.ch</span></span>
-      </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">☰</button>
-      <nav class="main-nav" id="mainNav">
-        <a href="#so-funktionierts">So funktioniert's</a>
-        <a href="#einsaetze">Einsätze &amp; Anlässe</a>
-        <a href="#helfende">Helfer:innen</a>
-        <a href="about.html">Über uns</a>
-        <a href="#inserieren" class="btn btn-primary btn-small">Inserat erfassen</a>
-      </nav>
+  <!-- ========================= -->
+  <!-- DISCLAIMER-GATE (Modal)   -->
+  <!-- ========================= -->
+  <div id="disclaimer-gate" class="disclaimer-gate hidden">
+    <div class="disclaimer-gate-card">
+      <h2>Rechtlicher Hinweis</h2>
+      <p>
+        helferboerse.ch ist eine Online-Plattform zur Inserierung und Veröffentlichung von Gesuchen nach
+        Helfenden für Vereine, Anlässe und Organisationen sowie von Angeboten Jugendlicher, die helfen möchten,
+        in der Schweiz.
+      </p>
+      <p>
+        helferboerse.ch stellt ausschliesslich die technische Möglichkeit bereit, Inserate zu erfassen,
+        zu veröffentlichen und Kontaktangaben zugänglich zu machen. helferboerse.ch vermittelt selbst keine
+        Einsätze, trifft keine Auswahlentscheidungen und ist nicht Veranstalterin, nicht Arbeitgeberin und nicht
+        Vertragspartei zwischen Inserierenden und Interessierten.
+      </p>
+      <p>
+        Die Kontaktaufnahme erfolgt direkt zwischen den im Inserat genannten Parteien. helferboerse.ch ist an
+        Vereinbarungen – inklusive Versicherung, Entschädigung, Helferbestätigung und Jugendschutz – und an der
+        Durchführung nicht beteiligt.
+      </p>
+      <p>
+        helferboerse.ch prüft Inserate und Angaben nicht generell vorab und übernimmt keine Gewähr für
+        Richtigkeit, Vollständigkeit, Aktualität, Seriosität oder Eignung der veröffentlichten Inhalte.
+        Soweit gesetzlich zulässig, ist die Haftung ausgeschlossen oder beschränkt.
+      </p>
+      <p>
+        Weitere Informationen in den <a href="agb.html">AGB</a>, den
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>, der
+        <a href="datenschutz.html">Datenschutzerklärung</a> und im <a href="impressum.html">Impressum</a>.
+      </p>
+      <button type="button" id="accept-disclaimer-btn">Ich habe alles gelesen und akzeptiere es</button>
     </div>
+  </div>
+
+  <!-- ========================= -->
+  <!-- PAGE HEADER               -->
+  <!-- ========================= -->
+  <header class="page-header">
+    <div class="page-header-brand">
+      <a href="index.html" class="page-header-logo-link">
+        <img src="assets/logo.svg" alt="helferboerse.ch" class="page-header-logo">
+      </a>
+      <div class="page-header-text">
+        <h1 class="page-header-title">Helfer<span class="page-header-accent">Börse</span></h1>
+        <p class="page-header-subtitle">Vereine und Anlässe finden junge Helfende, Jugendliche sammeln Erfahrung und eine Helferbestätigung fürs Dossier. Kostenlos und ohne Login.</p>
+      </div>
+    </div>
+    <nav class="page-header-nav">
+      <a href="#so-funktionierts" class="page-header-nav-link">So funktioniert's</a>
+      <a href="about.html" class="page-header-nav-link">Über uns →</a>
+      <a href="#inserieren" class="page-header-nav-link primary" id="header-post-link">Inserat erfassen</a>
+    </nav>
   </header>
 
-  <!-- ================= Hero ================= -->
-  <section class="hero">
-    <div class="container">
-      <span class="hero-badge">100 % kostenlos · ohne Login · Helferbestätigung fürs Dossier</span>
-      <h1>Anpacken statt zuschauen: <span class="highlight">Helfereinsätze</span> für Jugendliche, <span class="highlight">Helfende</span> für Vereine.</h1>
-      <p class="hero-lead">
-        Turnverein, Musikfest, Jugendtreff oder Quartierfest – irgendwo wird immer angepackt. Hier finden
-        Vereine und Organisationen junge Helfende. Und du sammelst Erfahrung, Vereinsleben und eine
-        Helferbestätigung, die in deinem Bewerbungsdossier wirklich zählt.
-      </p>
-      <div class="hero-actions">
-        <a href="#einsaetze" class="btn btn-primary">Einsatz finden</a>
-        <a href="#inserieren" class="btn btn-outline">Inserat erfassen</a>
+  <!-- ========================= -->
+  <!-- SO FUNKTIONIERT'S         -->
+  <!-- ========================= -->
+  <section id="so-funktionierts">
+    <h2>So funktioniert's</h2>
+    <p class="section-lead">Kein Konto, keine Gebühren, keine Umwege – genau wie bei holidayjob.ch.</p>
+    <div class="steps-grid">
+      <div class="step-item">
+        <div class="step-number">1</div>
+        <h3>Inserat erfassen</h3>
+        <p>Vereine beschreiben ihren Anlass; Jugendliche tragen ein, wo und wann sie helfen möchten. Ohne Login.</p>
       </div>
-      <div class="hero-stats">
-        <div class="stat"><div class="stat-number" id="statEinsaetze">–</div><div class="stat-label">Offene Einsätze</div></div>
-        <div class="stat"><div class="stat-number" id="statHelfende">–</div><div class="stat-label">Helfer:innen bereit</div></div>
+      <div class="step-item">
+        <div class="step-number">2</div>
+        <h3>Als Karte erscheinen</h3>
+        <p>Der Eintrag wird als Karte in der passenden Rubrik angezeigt – mit Einsatzart, Datum, Ort, Helferbestätigung und Kontakt.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ================= So funktioniert's ================= -->
-  <section class="section" id="so-funktionierts">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">So funktioniert's</span>
-        <h2>In drei Schritten zum Einsatz</h2>
-        <p>Kein Konto, keine Gebühren, keine Umwege – genau wie bei holidayjob.ch.</p>
-      </div>
-      <div class="steps">
-        <div class="step-card">
-          <div class="step-number">1</div>
-          <h3>Inserat erfassen – ohne Login</h3>
-          <p>Vereine beschreiben ihren Anlass und was zu tun ist. Jugendliche tragen ein, wo und wann sie helfen möchten.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-number">2</div>
-          <h3>Das Inserat erscheint als Karte</h3>
-          <p>Der Eintrag wird in der passenden Rubrik angezeigt – mit Einsatzart, Datum, Ort, Helferbestätigung und Kontakt.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-number">3</div>
-          <h3>Direkt Kontakt aufnehmen</h3>
-          <p>Verein und Helfer:in melden sich direkt per E-Mail oder Telefon und machen Einsatz, Zeiten und Dank unter sich ab.</p>
-        </div>
+      <div class="step-item">
+        <div class="step-number">3</div>
+        <h3>Direkt Kontakt</h3>
+        <p>Verein und Helfer:in melden sich direkt per E-Mail oder Telefon und machen Einsatz und Dank unter sich ab.</p>
       </div>
     </div>
   </section>
 
-  <!-- ================= Suche / Filter ================= -->
-  <section class="section section-soft" id="suche">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">Suchen &amp; filtern</span>
-        <h2>Finde den passenden Einsatz – oder die passende Hilfe</h2>
-        <p>Die Filter wirken auf beide Rubriken gleichzeitig: offene Einsätze und verfügbare Helfer:innen.</p>
-      </div>
-      <div class="filter-bar">
-        <input type="search" id="filterText" placeholder="Suchbegriff, Anlass, Ort, Verein …">
-        <select id="filterEinsatzart">
-          <option value="">Alle Einsatzarten</option>
-          <option>Festwirtschaft &amp; Service</option>
-          <option>Auf- &amp; Abbau</option>
-          <option>Trainerassistenz &amp; Sport</option>
-          <option>Kinderbetreuung</option>
-          <option>Digital-Hilfe für Senioren</option>
-          <option>Administration &amp; Kasse</option>
-          <option>Umwelt &amp; Natur</option>
-          <option>Musik &amp; Kultur</option>
-          <option>Anderes</option>
-        </select>
-        <select id="filterBestaetigung">
-          <option value="">Mit &amp; ohne Helferbestätigung</option>
-          <option value="ja">Mit Helferbestätigung</option>
-        </select>
-        <select id="filterEntschaedigung">
-          <option value="">Mit &amp; ohne Entschädigung</option>
-          <option value="ja">Mit Entschädigung</option>
-        </select>
-        <button class="filter-reset" id="filterReset" type="button">Filter zurücksetzen</button>
-      </div>
-      <p class="filter-hint" id="filterHint"></p>
-    </div>
-  </section>
-
-  <!-- ================= Einsätze & Anlässe ================= -->
-  <section class="section" id="einsaetze">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">Rubrik 1</span>
-        <h2>Einsätze &amp; Anlässe<span class="count-pill" id="countEinsaetze">0</span></h2>
-        <p>Vereine, Festkomitees und Organisationen, die junge Helfende suchen – von der Festwirtschaft bis zur Digital-Hilfe für Senioren.</p>
-      </div>
-      <div class="card-grid" id="gridEinsaetze"></div>
-    </div>
-  </section>
-
-  <!-- ================= Helferinnen & Helfer ================= -->
-  <section class="section section-soft" id="helfende">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">Rubrik 2</span>
-        <h2>Helferinnen &amp; Helfer<span class="count-pill" id="countHelfende">0</span></h2>
-        <p>Jugendliche, die anpacken möchten. Sucht euer Verein Verstärkung? Meldet euch direkt bei ihnen.</p>
-      </div>
-      <div class="card-grid" id="gridHelfende"></div>
-    </div>
-  </section>
-
-  <!-- ================= Inserat erfassen ================= -->
-  <section class="section" id="inserieren">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">Mitmachen</span>
-        <h2>Inserat erfassen – ohne Login</h2>
-        <p>Wähle die Art deines Inserats, fülle das Formular aus und der Eintrag erscheint als Karte in der passenden Rubrik.</p>
-      </div>
-      <form class="form-wrap" id="entryForm" novalidate>
-        <div class="type-switch" id="typeSwitch">
-          <label><input type="radio" name="typ" value="einsatz" checked> 📣 Wir suchen Helfende (Verein / Organisation)</label>
-          <label><input type="radio" name="typ" value="helfer"> 💪 Ich möchte helfen</label>
-        </div>
-
-        <div class="form-grid">
-          <div class="form-field full">
-            <label for="fTitel">Titel des Inserats</label>
-            <input type="text" id="fTitel" name="titel" maxlength="90" required
-                   placeholder="z. B. 10 Helfende für die Festwirtschaft am Dorffest gesucht">
+  <!-- ========================= -->
+  <!-- SUCHE / FILTER            -->
+  <!-- ========================= -->
+  <section class="jobs-section search-section">
+    <div class="section-title-row">
+      <h2>Inserate durchstöbern</h2>
+      <div class="filter-popup-anchor">
+        <button type="button" id="filter-toggle" class="filter-popup-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/>
+          </svg>
+          Filtern
+        </button>
+        <div id="filter-popup" class="filter-popup">
+          <div class="filter-popup-top">
+            <span class="filter-popup-title">Inserate filtern</span>
+            <button type="button" id="filter-popup-close" class="filter-popup-close" aria-label="Schliessen">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
           </div>
-
-          <div class="form-field" data-show-for="einsatz">
-            <label for="fOrganisation">Verein / Organisation</label>
-            <input type="text" id="fOrganisation" name="organisation" required
-                   placeholder="z. B. Turnverein Musterlingen">
-          </div>
-
-          <div class="form-field">
-            <label for="fEinsatzart">Einsatzart</label>
-            <select id="fEinsatzart" name="einsatzart" required>
-              <option value="" disabled selected>Einsatzart wählen …</option>
+          <div class="search-filters">
+            <input type="text" id="filter-text" placeholder="Suchbegriff, Anlass, Ort, Verein …">
+            <select id="filter-einsatzart">
+              <option value="">Alle Einsatzarten</option>
               <option>Festwirtschaft &amp; Service</option>
               <option>Auf- &amp; Abbau</option>
               <option>Trainerassistenz &amp; Sport</option>
@@ -182,153 +128,144 @@
               <option>Musik &amp; Kultur</option>
               <option>Anderes</option>
             </select>
-          </div>
-
-          <div class="form-field" data-show-for="einsatz">
-            <label for="fDatum">Datum / Zeitraum</label>
-            <input type="text" id="fDatum" name="datum" required
-                   placeholder="z. B. 5.–7. September 2026 oder «laufend, jeden Mittwoch»">
-          </div>
-
-          <div class="form-field">
-            <label for="fOrt">Ort / Region</label>
-            <input type="text" id="fOrt" name="ort" required placeholder="z. B. Wettingen AG">
-          </div>
-
-          <div class="form-field" data-show-for="einsatz">
-            <label for="fAnzahl">Anzahl Helfende <span class="optional">(optional)</span></label>
-            <input type="number" id="fAnzahl" name="anzahl" min="1" max="500" placeholder="z. B. 10">
-          </div>
-
-          <div class="form-field" data-show-for="einsatz">
-            <label for="fBestaetigung">Helferbestätigung / Zeugnis</label>
-            <select id="fBestaetigung" name="bestaetigung" required>
-              <option value="" disabled selected>Bitte wählen …</option>
-              <option>Ja, wird ausgestellt</option>
-              <option>Nein</option>
+            <select id="filter-bestaetigung">
+              <option value="">Mit &amp; ohne Helferbestätigung</option>
+              <option value="ja">Mit Helferbestätigung</option>
+            </select>
+            <select id="filter-entschaedigung">
+              <option value="">Mit &amp; ohne Entschädigung</option>
+              <option value="ja">Mit Entschädigung</option>
             </select>
           </div>
-
-          <div class="form-field" data-show-for="einsatz">
-            <label for="fEntschaedigung">Entschädigung <span class="optional">(optional)</span></label>
-            <input type="text" id="fEntschaedigung" name="entschaedigung"
-                   placeholder="z. B. Helferfest + 50 CHF, Verpflegung inklusive">
-          </div>
-
-          <div class="form-field" data-show-for="helfer">
-            <label for="fVerfuegbarkeit">Verfügbarkeit</label>
-            <input type="text" id="fVerfuegbarkeit" name="verfuegbarkeit" required
-                   placeholder="z. B. Wochenenden, Sommerferien, mittwochs ab 14 Uhr">
-          </div>
-
-          <div class="form-field" data-show-for="helfer">
-            <label for="fAlter">Alter <span class="optional">(optional)</span></label>
-            <input type="number" id="fAlter" name="alter" min="12" max="25" placeholder="z. B. 16">
-          </div>
-
-          <div class="form-field full">
-            <label for="fBeschreibung">Beschreibung</label>
-            <textarea id="fBeschreibung" name="beschreibung" maxlength="600" required
-                      placeholder="Was ist zu tun bzw. was machst du gerne? Je konkreter, desto besser passt es nachher."></textarea>
-          </div>
-
-          <div class="form-field">
-            <label for="fName" id="labelName">Ansprechperson / Name</label>
-            <input type="text" id="fName" name="name" required placeholder="z. B. Peter M. oder Anna K.">
-          </div>
-
-          <div class="form-field">
-            <label for="fEmail">E-Mail <span class="optional">(öffentlich sichtbar)</span></label>
-            <input type="email" id="fEmail" name="email" required placeholder="name@example.com">
-          </div>
-
-          <div class="form-field">
-            <label for="fTelefon">Telefon <span class="optional">(optional, öffentlich sichtbar)</span></label>
-            <input type="tel" id="fTelefon" name="telefon" placeholder="z. B. 079 123 45 67">
-          </div>
-
-          <!-- Honeypot gegen Spam-Bots: Feld bleibt für Menschen unsichtbar und leer -->
-          <div class="hp-field" aria-hidden="true">
-            <label for="fWebsite">Website</label>
-            <input type="text" id="fWebsite" name="website" tabindex="-1" autocomplete="off">
-          </div>
-
-          <label class="form-consent">
-            <input type="checkbox" id="fConsent" required>
-            <span>Ich bin einverstanden, dass das Inserat inklusive Name und Kontaktangaben öffentlich auf helferboerse.ch angezeigt wird, und akzeptiere die <a href="agb.html">AGB</a> sowie die <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>.</span>
-          </label>
-
-          <div class="form-message" id="formMessage" role="status"></div>
-
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary" id="submitBtn">Inserat veröffentlichen</button>
-            <span class="form-note">Kostenlos · ohne Login · Löschung jederzeit per E-Mail möglich</span>
+          <div class="search-actions">
+            <button type="button" id="apply-filters">Anwenden</button>
+            <button type="button" id="reset-filters" class="secondary-button">Zurücksetzen</button>
           </div>
         </div>
+      </div>
+    </div>
+    <p class="section-lead">Jede*r kann sich ohne Login eintragen. Dein Inserat erscheint als Karte in der passenden Rubrik – die Filter wirken auf beide Rubriken.</p>
+    <p class="filter-hint" id="filter-hint"></p>
+  </section>
+
+  <!-- ========================= -->
+  <!-- RUBRIK 1: EINSÄTZE        -->
+  <!-- ========================= -->
+  <section>
+    <div class="section-title-row">
+      <h2>Einsätze &amp; Anlässe <span class="rubrik-count" id="count-einsatz">0</span></h2>
+    </div>
+    <p class="section-lead">Vereine, Festkomitees und Organisationen, die junge Helfende suchen – von der Festwirtschaft bis zur Digital-Hilfe für Senioren.</p>
+    <div class="rubrik-grid" id="grid-einsatz">
+      <p class="jobs-loading-text">Inserate werden geladen …</p>
+    </div>
+  </section>
+
+  <!-- ========================= -->
+  <!-- RUBRIK 2: HELFER:INNEN    -->
+  <!-- ========================= -->
+  <section>
+    <div class="section-title-row">
+      <h2>Helferinnen &amp; Helfer <span class="rubrik-count" id="count-helfer">0</span></h2>
+    </div>
+    <p class="section-lead">Jugendliche, die anpacken möchten. Sucht euer Verein Verstärkung? Meldet euch direkt bei ihnen.</p>
+    <div class="rubrik-grid" id="grid-helfer">
+      <p class="jobs-loading-text">Inserate werden geladen …</p>
+    </div>
+  </section>
+
+  <!-- ========================= -->
+  <!-- INSERAT ERFASSEN          -->
+  <!-- ========================= -->
+  <section class="post-job-section" id="inserieren">
+    <button type="button" id="job-form-toggle" class="job-form-toggle">
+      <span>Inserat erfassen – ohne Login</span>
+      <span id="job-form-toggle-icon" class="job-form-toggle-icon">+</span>
+    </button>
+
+    <div id="job-form-wrapper" class="job-form-wrapper">
+      <form id="entry-form" novalidate>
+        <div class="type-switch">
+          <label><input type="radio" name="typ" value="einsatz" checked> 📣 Wir suchen Helfende (Verein / Organisation)</label>
+          <label><input type="radio" name="typ" value="helfer"> 💪 Ich möchte helfen</label>
+        </div>
+
+        <div id="entry-message" class="message-box"></div>
+
+        <input type="text" id="f-titel" class="form-full" placeholder="Titel des Inserats (z. B. 10 Helfende für die Festwirtschaft am Dorffest)" maxlength="90" required>
+
+        <input type="text" id="f-organisation" data-show-for="einsatz" placeholder="Verein / Organisation (z. B. Turnverein Musterlingen)">
+
+        <select id="f-einsatzart" required>
+          <option value="" disabled selected>Einsatzart wählen …</option>
+          <option>Festwirtschaft &amp; Service</option>
+          <option>Auf- &amp; Abbau</option>
+          <option>Trainerassistenz &amp; Sport</option>
+          <option>Kinderbetreuung</option>
+          <option>Digital-Hilfe für Senioren</option>
+          <option>Administration &amp; Kasse</option>
+          <option>Umwelt &amp; Natur</option>
+          <option>Musik &amp; Kultur</option>
+          <option>Anderes</option>
+        </select>
+
+        <input type="text" id="f-datum" data-show-for="einsatz" placeholder="Datum / Zeitraum (z. B. 5.–7. September 2026)">
+        <input type="text" id="f-ort" placeholder="Ort / Region (z. B. Wettingen AG)" required>
+        <input type="number" id="f-anzahl" data-show-for="einsatz" min="1" max="500" placeholder="Anzahl Helfende (optional)">
+
+        <select id="f-bestaetigung" data-show-for="einsatz">
+          <option value="" disabled selected>Helferbestätigung? …</option>
+          <option>Ja, wird ausgestellt</option>
+          <option>Nein</option>
+        </select>
+
+        <input type="text" id="f-entschaedigung" data-show-for="einsatz" placeholder="Entschädigung (optional, z. B. Helferfest + 50 CHF)">
+
+        <input type="text" id="f-verfuegbarkeit" data-show-for="helfer" placeholder="Verfügbarkeit (z. B. Wochenenden, Sommerferien)">
+        <input type="number" id="f-alter" data-show-for="helfer" min="12" max="25" placeholder="Alter (optional, z. B. 16)">
+
+        <textarea id="f-beschreibung" class="form-full" maxlength="600" placeholder="Beschreibung: Was ist zu tun bzw. was machst du gerne?" required></textarea>
+
+        <input type="text" id="f-name" placeholder="Ansprechperson / Name" required>
+        <input type="email" id="f-email" placeholder="E-Mail (öffentlich sichtbar)" required>
+        <input type="tel" id="f-telefon" class="form-full" placeholder="Telefon (optional, öffentlich sichtbar)">
+
+        <!-- Honeypot gegen Spam-Bots -->
+        <input type="text" id="f-website" class="honeypot-field" tabindex="-1" autocomplete="off">
+
+        <label class="form-consent">
+          <input type="checkbox" id="f-consent" required>
+          <span>Ich bin einverstanden, dass das Inserat inklusive Name und Kontaktangaben öffentlich auf helferboerse.ch angezeigt wird, und akzeptiere die <a href="agb.html">AGB</a> sowie die <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>.</span>
+        </label>
+
+        <button type="submit" id="submit-btn">Inserat veröffentlichen</button>
+        <p class="form-note">Kostenlos · ohne Login · Löschung jederzeit per E-Mail möglich</p>
       </form>
     </div>
   </section>
 
-  <!-- ================= Disclaimer ================= -->
-  <section class="section section-soft">
-    <div class="container">
-      <div class="disclaimer-box">
-        <h3>⚠️ Wichtiger Hinweis</h3>
-        <p>
-          helferboerse.ch stellt ausschliesslich die technische Möglichkeit zur Verfügung, Inserate zu erfassen
-          und zu veröffentlichen sowie Kontaktangaben zugänglich zu machen. Die Plattform vermittelt selber keine
-          Einsätze, trifft keine Auswahlentscheidungen und ist weder Veranstalterin noch Arbeitgeberin der
-          inserierten Einsätze. Der Kontakt erfolgt direkt zwischen den im Inserat genannten Parteien;
-          helferboerse.ch ist am weiteren Austausch, an Vereinbarungen (inklusive Versicherung, Entschädigung
-          und Jugendschutz) und an der Durchführung nicht beteiligt und übernimmt dafür keine Verantwortung.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= Footer ================= -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <span class="brand-name">helferboerse<span class="tld" style="color:#fb923c">.ch</span></span>
-          <p>Die kostenlose Freiwilligen- und Helfer-Börse für Vereine, Anlässe und Jugendliche in der Schweiz. Eine Schwesterplattform von holidayjob.ch.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Plattform</h4>
-          <ul>
-            <li><a href="index.html#so-funktionierts">So funktioniert's</a></li>
-            <li><a href="index.html#einsaetze">Einsätze &amp; Anlässe</a></li>
-            <li><a href="index.html#helfende">Helferinnen &amp; Helfer</a></li>
-            <li><a href="index.html#inserieren">Inserat erfassen</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Rechtliches</h4>
-          <ul>
-            <li><a href="impressum.html">Impressum</a></li>
-            <li><a href="agb.html">AGB</a></li>
-            <li><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
-            <li><a href="datenschutz.html">Datenschutz</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Mehr von uns</h4>
-          <ul>
-            <li><a href="about.html">Über uns</a></li>
-            <li><a href="https://www.holidayjob.ch" target="_blank" rel="noopener">holidayjob.ch – Ferienjobs</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-disclaimer">
-        <strong>Hinweis:</strong> helferboerse.ch stellt ausschliesslich die technische Möglichkeit zur Verfügung,
-        Inserate zu erfassen und zu veröffentlichen sowie Kontaktangaben zugänglich zu machen. Die Plattform
-        vermittelt selber keine Einsätze und ist an Vereinbarungen zwischen den Nutzenden nicht beteiligt.
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 helferboerse.ch – alle Angaben ohne Gewähr</span>
-        <span>Mit ❤️ gebaut – von Schülern für Schüler</span>
-      </div>
+  <!-- ========================= -->
+  <!-- FOOTER                    -->
+  <!-- ========================= -->
+  <footer id="site-impressum" class="site-footer">
+    <p><strong>helferboerse.ch</strong> – Freiwilligen- und Helfer-Börse für Vereine, Anlässe und Jugendliche in der Schweiz. Eine Schwesterplattform von <a href="https://www.holidayjob.ch" target="_blank" rel="noopener">holidayjob.ch</a>.</p>
+    <p><strong>Betreiber:</strong> <span class="placeholder">[Vorname Nachname]</span></p>
+    <p><strong>Kontakt:</strong> <a href="mailto:kontakt@helferboerse.ch"><span class="placeholder">[kontakt@helferboerse.ch]</span></a></p>
+    <p>helferboerse.ch stellt ausschliesslich die technische Möglichkeit zur Verfügung, Inserate zu erfassen und zu veröffentlichen sowie Kontaktangaben zugänglich zu machen. Die Plattform vermittelt selber keine Einsätze und ist an Vereinbarungen zwischen den Nutzenden nicht beteiligt.</p>
+    <p>
+      <a href="impressum.html">Impressum</a> |
+      <a href="datenschutz.html">Datenschutz</a> |
+      <a href="agb.html">AGB</a> |
+      <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a> |
+      <a href="about.html">Über uns</a>
+    </p>
+    <div class="footer-social">
+      <a href="#" class="instagram-link" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm0 2h10c1.654 0 3 1.346 3 3v10c0 1.654-1.346 3-3 3H7c-1.654 0-3-1.346-3-3V7c0-1.654 1.346-3 3-3zm11.5 1a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
+        </svg>
+        <span>Instagram</span>
+      </a>
     </div>
   </footer>
 

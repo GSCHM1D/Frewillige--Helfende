@@ -22,13 +22,14 @@ von [holidayjob.ch](https://www.holidayjob.ch).
 
 | Datei                      | Zweck                                                        |
 | -------------------------- | ------------------------------------------------------------ |
-| `index.html`               | Startseite: Hero, So funktioniert's, Suche/Filter, zwei Rubriken (Einsätze & Anlässe, Helferinnen & Helfer), Formular, Disclaimer |
+| `index.html`               | Startseite: Page-Header, So funktioniert's, Suche/Filter, zwei Rubriken (Einsätze & Anlässe, Helferinnen & Helfer), Formular, Disclaimer |
 | `about.html`               | Über uns (inkl. Abschnitt für Vereine)                       |
 | `impressum.html`           | Impressum (Platzhalter ausfüllen)                            |
 | `agb.html`                 | Allgemeine Geschäftsbedingungen (inkl. Pflichten der Organisationen) |
 | `nutzungsbedingungen.html` | Nutzungsbedingungen (inkl. Jugendschutz & Helferbestätigung) |
 | `datenschutz.html`         | Datenschutzerklärung                                         |
-| `styles.css`               | Design (Farbschema Orange)                                   |
+| `styles.css`               | Design (Struktur wie holidayjob.ch, Akzentfarbe Orange)      |
+| `legal.css`                | Design der Rechtstexte (Impressum, AGB, Datenschutz, Über uns) |
 | `app.js`                   | Laden, Filtern, Rendern der Karten, Formular-Logik           |
 | `api.js`                   | Verbindung zum Google Apps Script Backend                    |
 | `appscript.md`             | **Anleitung & Code fürs Backend** (Google Apps Script + Google Sheets) |
